@@ -359,8 +359,8 @@ class FullscreenVideoActivity : Activity(), TextureView.SurfaceTextureListener {
                 setSurface(Surface(surface))
                 isLooping = false
                 setOnPreparedListener { player ->
-                    videoWidth = player.videoWidth
-                    videoHeight = player.videoHeight
+                    this@FullscreenVideoActivity.videoWidth = player.videoWidth
+                    this@FullscreenVideoActivity.videoHeight = player.videoHeight
                     applyVideoMatrix()
                     seekBar.max = player.duration.coerceAtLeast(1)
                     tvTime.text = "0:00 / ${formatMs(player.duration)}"
@@ -369,8 +369,8 @@ class FullscreenVideoActivity : Activity(), TextureView.SurfaceTextureListener {
                     handler.post(progressRunnable)
                 }
                 setOnVideoSizeChangedListener { _, w, h ->
-                    videoWidth = w
-                    videoHeight = h
+                    this@FullscreenVideoActivity.videoWidth = w
+                    this@FullscreenVideoActivity.videoHeight = h
                     applyVideoMatrix()
                 }
                 setOnCompletionListener {
