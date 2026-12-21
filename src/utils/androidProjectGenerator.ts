@@ -1014,8 +1014,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Preparar Android SDK
+        shell: bash
+        run: |
+          SDK_DIR="\${ANDROID_HOME:-\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=\$SDK_DIR" >> "\$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=\$SDK_DIR" >> "\$GITHUB_ENV"
+          echo "sdk.dir=\$SDK_DIR" > local.properties
+          SDKMANAGER="\$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "\$SDKMANAGER" ]; then
+            set +o pipefail
+            yes | "\$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            set -o pipefail
+            "\$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+          fi
 
       - name: Configurar Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -1023,7 +1035,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Gerar APK (Debug instalável)
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v4
