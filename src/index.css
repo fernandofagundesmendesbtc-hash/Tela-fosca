@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #141517;
+  --color-surface: #1c1e21;
+  --color-surface-elevated: #24262a;
+  --color-ink: #efece6;
+  --color-ink-muted: #9b9da3;
+  --color-ink-subtle: #6f7279;
+  --color-accent: #d89c63;
+  --color-accent-hover: #e3ac76;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #141517;
+    color: #efece6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Range slider precision styling matching matte optical console */
+input[type="range"].matte-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].matte-slider:focus-visible {
+  outline: 2px solid #d89c63;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="range"].matte-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #303338;
+}
+
+input[type="range"].matte-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: #efece6;
+  border: 2px solid #141517;
+  margin-top: -7px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].matte-slider:hover::-webkit-slider-thumb,
+input[type="range"].matte-slider:active::-webkit-slider-thumb {
+  background: #d89c63;
+  transform: scale(1.12);
+}
+
+input[type="range"].matte-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #303338;
+}
+
+input[type="range"].matte-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: #efece6;
+  border: 2px solid #141517;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].matte-slider:hover::-moz-range-thumb,
+input[type="range"].matte-slider:active::-moz-range-thumb {
+  background: #d89c63;
+  transform: scale(1.12);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Tela Fosca",
+  "description": "Substitua as barras pretas da tela 20:9 do Moto G20 por cores foscas calibradas, textura suave e player em tela cheia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

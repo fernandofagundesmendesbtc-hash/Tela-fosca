@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tela Fosca</string>
+    <string name="tile_label">Barras Foscas</string>
+    <string name="notif_channel">Sobreposição Tela Fosca</string>
+    <string name="notif_title">Barras foscas ativas</string>
+    <string name="notif_text">Cobrir laterais pretas no Moto G20</string>
+    <string name="action_stop">Desligar</string>
+</resources>
