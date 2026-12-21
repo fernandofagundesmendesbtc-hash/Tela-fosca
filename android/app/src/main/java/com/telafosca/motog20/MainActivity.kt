@@ -21,6 +21,10 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
 
+    companion object {
+        private const val REQ_PICK_VIDEO = 202
+    }
+
     private val swatches = listOf(
         "#26282B" to "Grafite",
         "#2C2825" to "Carvão",
@@ -59,6 +63,25 @@ class MainActivity : Activity() {
         refreshUi()
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_PICK_VIDEO && resultCode == RESULT_OK) {
+            val uri = data?.data ?: return
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (_: Exception) {}
+            val playIntent = Intent(this, FullscreenVideoActivity::class.java).apply {
+                this.data = uri
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(playIntent)
+        }
+    }
+
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun roundedBg(colorHex: String, radiusDp: Int = 14, strokeHex: String? = null): GradientDrawable {
@@ -87,10 +110,72 @@ class MainActivity : Activity() {
         })
 
         root.addView(TextView(this).apply {
-            text = "Sobreposição de cor fosca para as laterais 20:9 do Moto G20 (720×1600)."
+            text = "Tela cheia 20:9 e barras foscas para o Moto G20 (720×1600)."
             textSize = 14f
             setTextColor(Color.parseColor("#9B9DA3"))
-            setPadding(0, dp(6), 0, dp(20))
+            setPadding(0, dp(6), 0, dp(18))
+        })
+
+        // Bloco principal: Tela Cheia Real
+        val fullscreenCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = roundedBg("#1C1E21", 18, "#303338")
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+        }
+        fullscreenCard.addView(TextView(this).apply {
+            text = "Tela cheia (sem barras pretas)"
+            textSize = 15f
+            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            setTextColor(Color.parseColor("#EFECE6"))
+        })
+        fullscreenCard.addView(TextView(this).apply {
+            text = "O Android não deixa um app esticar a tela dentro de jogos ou Netflix diretamente. Use os dois modos reais abaixo:"
+            textSize = 12f
+            setTextColor(Color.parseColor("#9B9DA3"))
+            setPadding(0, dp(6), 0, dp(14))
+        })
+
+        val btnOpenVideo = Button(this).apply {
+            text = "Abrir vídeo em Tela Cheia (Zoom / Esticar)"
+            isAllCaps = false
+            textSize = 14f
+            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            setTextColor(Color.parseColor("#141517"))
+            background = roundedBg("#D89C63", 12)
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+            setOnClickListener { pickVideoForFullscreen() }
+        }
+        fullscreenCard.addView(btnOpenVideo, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = dp(10) })
+
+        val btnDisplaySettings = Button(this).apply {
+            text = "Forçar Tela Cheia em apps (Ajustes do Moto G20)"
+            isAllCaps = false
+            textSize = 13f
+            setTextColor(Color.parseColor("#EFECE6"))
+            background = roundedBg("#24262A", 12, "#3A3D42")
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            setOnClickListener { openDisplayFullscreenSettings() }
+        }
+        fullscreenCard.addView(btnDisplaySettings, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+
+        root.addView(fullscreenCard, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = dp(20) })
+
+        // Seção secundária: Sobreposição de barras foscas
+        root.addView(TextView(this).apply {
+            text = "Ou usar cor fosca sobre as bordas"
+            textSize = 13f
+            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            setTextColor(Color.parseColor("#9B9DA3"))
+            setPadding(0, 0, 0, dp(10))
         })
 
         btnPerm = Button(this).apply {
@@ -305,6 +390,33 @@ class MainActivity : Activity() {
             swatchContainer.addView(view, LinearLayout.LayoutParams(0, dp(40), 1f).apply {
                 if (idx < swatches.size - 1) rightMargin = dp(6)
             })
+        }
+    }
+
+    private fun pickVideoForFullscreen() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "video/*"
+        }
+        try {
+            startActivityForResult(intent, REQ_PICK_VIDEO)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Nenhum seletor de vídeo encontrado.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun openDisplayFullscreenSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS))
+            Toast.makeText(
+                this,
+                "Toque em 'Tela cheia' ou 'Exibição de apps' para ativar 20:9.",
+                Toast.LENGTH_LONG
+            ).show()
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            } catch (_: Exception) {}
         }
     }
 

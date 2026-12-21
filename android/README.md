@@ -1,13 +1,9 @@
 # Tela Fosca — Projeto Android (Moto G20)
 
-Este diretório contém o aplicativo Android nativo em Kotlin que adiciona barras laterais foscas por cima das faixas pretas do Motorola Moto G20 (`720 × 1600`, proporção `20:9`).
+Aplicativo Android nativo em Kotlin para o Motorola Moto G20 (`720 × 1600`, proporção `20:9`) com duas opções:
 
-## Como baixar o APK pronto pelo GitHub
-1. Ao enviar este repositório para o GitHub, o workflow em `/.github/workflows/build-apk.yml` é executado automaticamente.
-2. Abra a aba **Actions** no GitHub → clique em **Compilar APK Tela Fosca**.
-3. Baixe o artefato **TelaFosca-MotoG20-APK** (`app-debug.apk`) e instale no Moto G20.
+1. **Tela cheia real (`FullscreenVideoActivity`)**: abra qualquer vídeo da galeria pelo app (ou via **Abrir com → Tela Fosca**) e alterne entre **Preencher (Zoom)**, **Esticar (100%)** e **Ajustar (Fosco)**, estendendo até ao redor do entalhe em gota.
+2. **Atalho para Tela Cheia por app no Moto G20**: abre diretamente os ajustes de Tela do Android 11 para forçar aplicativos/jogos compatíveis em 20:9.
+3. **Barras laterais foscas (`MatteOverlayService`)**: sobreposição opcional de cor fosca com textura leve sobre apps que não permitem zoom.
 
-## Permissões necessárias no Moto G20 (Android 11)
-1. Abra o app **Tela Fosca** e toque em **Autorizar sobreposição sobre outros apps**.
-2. Ajuste a cor, largura (`160 px` para vídeos 16:9 ou `320 px` para 4:3) e textura fosca.
-3. Toque em **Ativar barras foscas**.
+> **Nota do Android 11:** por segurança do sistema, nenhum aplicativo comum consegue esticar ou dar zoom dentro da janela de outro app fechado (como jogos ou Netflix).

@@ -24,6 +24,19 @@
             </intent-filter>
         </activity>
 
+        <!-- Player nativo em tela cheia real (Preencher / Esticar / Ajustar Fosco) -->
+        <activity
+            android:name=".FullscreenVideoActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".MatteOverlayService"
             android:exported="false"
